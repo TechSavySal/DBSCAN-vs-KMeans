@@ -1,7 +1,7 @@
 import tensorflow as tf
-from tensorflow.keras.losses import SparseCategoricalCrossentropy
 import numpy as np
 import matplotlib.pyplot as plt
+from tensorflow.keras.losses import SparseCategoricalCrossentropy
 
 (x_train,y_train),(x_test,y_test)=tf.keras.datasets.mnist.load_data()
 
@@ -22,17 +22,19 @@ print(f"Maximum pixel value:{x_train.max()}")
 model=tf.keras.Sequential([
     tf.keras.layers.Flatten(input_shape=(28,28)),
     tf.keras.layers.Dense(units=128,activation="relu"),
-    tf.keras.layers.Dense(units=10,activation="softmax")])
+    tf.keras.layers.Dense(units=10,activation="softmax")
+])
 
-model.compile(optimizer="ADAM",loss=SparseCategoricalCrossentropy(from_logits=True),metrics=["accuracy"])
+model.compile(optimizer="adam",loss=SparseCategoricalCrossentropy(),metrics=["accuracy"])
 
 history=model.fit(x_train,y_train,epochs=5,validation_split=0.2)
-print(f"Training Accuracy = {history.history['accuracy'][-1]:.4f}")
-print(f"Validation Accuracy= {history.history['val_accuracy'][-1]:.4f}")
-loss,accuracy=model.evaluate(x_test,y_test)
-print(f"Testing Accuracy={accuracy}")
+print(f"Training accuracy={history.history['accuracy'][-1]:.4f}")
+print(f"Validation accuracy={history.history['val_accuracy'][-1]:.4f}")
 
+test_loss,test_accuracy=model.evaluate(x_test,y_test)
+print(f"Testing accuracy={test_accuracy:.4f}")
 prediction=model.predict(x_test[:1])
-print(np.round((prediction),2))
-
 print(np.argmax(prediction))
+
+model.save("MNIST-Handwritten-Digit-Recognition/models/mnist_model.keras")
+print("Model saved successfully!")

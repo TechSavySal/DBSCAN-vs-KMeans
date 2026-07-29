@@ -1,18 +1,58 @@
-# MNIST Handwritten Digit Recognition
+# MNIST Handwritten Digit Recognition using TensorFlow
 
-A Deep Learning project built using TensorFlow and Keras.
+# Project Overview
 
-## Features
+This project uses a Neural Network built with TensorFlow and Keras to recognize handwritten digits (0–9) from the MNIST dataset.
 
-- Load MNIST Dataset
-- Train Neural Network
-- Predict handwritten digits
-- Save trained model
-- Visualize predictions
+# Features
 
-## Technologies
+ Load MNIST dataset
+ Normalize image pixels
+ Build a Neural Network
+ Train the model
+ Evaluate accuracy
+ Predict handwritten digits
+ Save and reload trained model
 
-- Python
-- TensorFlow
-- NumPy
-- Matplotlib
+# Technologies
+
+ Python
+ TensorFlow
+ NumPy
+ Matplotlib
+
+# Model Architecture
+
+Input (28×28)
+↓
+Flatten
+↓
+Dense (128, ReLU)
+↓
+Dense (10, Softmax)
+
+# Dataset
+
+- MNIST
+- 60,000 Training Images
+- 10,000 Test Images
+
+# Results
+
+Training Accuracy : 98.5%
+
+Validation Accuracy : 97.47%
+
+Testing Accuracy : 97.60%
+
+# How to Run
+
+```bash
+pip install -r requirements.txt
+python src/train.py
+python src/predict.py
+```
+
+# Author
+
+Salman Ahmad
