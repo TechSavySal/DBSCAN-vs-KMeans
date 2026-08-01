@@ -31,9 +31,20 @@ model.compile(optimizer="adam",loss=SparseCategoricalCrossentropy(),metrics=["ac
 
 early_stop=EarlyStopping(monitor="val_loss",patience=3,restore_best_weights=True)
 
-history=model.fit(x_train,y_train,epochs=30,validation_split=0.2,callbacks=[early_stop])
-
-
+training_dataset=(
+    tf.data.Dataset
+    .from_tensor_slices((x_train[:48000],y_train[:48000]))
+    .shuffle(1000)
+    .batch(32)
+    .prefetch(tf.data.AUTOTUNE)
+)
+val_dataset=(
+    tf.data.Dataset
+    .from_tensor_slices((x_train[48000:],y_train[48000:]))
+    .batch(32)
+)
+history=model.fit(training_dataset,epochs=5,validation_data=val_dataset)
+#history=model.fit(x_train,y_train,epochs=30,validation_split=0.2,callbacks=[early_stop])
 print(f"Training accuracy={history.history['accuracy'][-1]:.4f}")
 print(f"Validation accuracy={history.history['val_accuracy'][-1]:.4f}")
 
