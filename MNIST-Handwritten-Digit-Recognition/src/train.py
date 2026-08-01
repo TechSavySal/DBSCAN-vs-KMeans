@@ -39,8 +39,10 @@ print(f"Validation accuracy={history.history['val_accuracy'][-1]:.4f}")
 
 test_loss,test_accuracy=model.evaluate(x_test,y_test)
 print(f"Testing accuracy={test_accuracy:.4f}")
-prediction=model.predict(x_test[:1])
-print(np.argmax(prediction))
+prediction=model.predict(x_test)
+predicted_labels=np.argmax(prediction,axis=1)
+print(predicted_labels[:10])
+#print(np.argmax(prediction[:10]))
 
 model.save("MNIST-Handwritten-Digit-Recognition/models/mnist_model.keras")
 print("Model saved successfully!")
