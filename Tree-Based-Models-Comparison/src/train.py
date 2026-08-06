@@ -102,11 +102,11 @@ def visualize_Accuracy(results_df):
     plt.tight_layout()
     plt.show()
 
-def confusion_matrix_best_model(best_model,X_test,y_test):
+def classification_confusion_matrix_best_model(best_model,X_test,y_test):
     model=best_model["Classifier"]
     prediction=model.predict(X_test)
     print("Confusion Matrix for the best model:\n",confusion_matrix(y_test,prediction))
-
+    print("Classification Report for the best model:\n",classification_report(y_test,prediction))
 
 def evaluate_model(model):
     start=time.time()
@@ -135,9 +135,14 @@ names=[
         ("CatBoost",CatBoostClassifier)
      ]
 results=[]
+best_accuracy=0
+best_classifier=None
 for name,classifier in names:
     model= classifier()
     accuracy,precision,recall,f1,training_time,importance,cm=evaluate_model(model)
+    if accuracy>best_accuracy:
+        best_accuracy=accuracy
+        best_classifier=model
     results.append({
         "Model":name,
         "Classifier": model,
@@ -148,17 +153,12 @@ for name,classifier in names:
         "Training Time": training_time,
         "Features Importance": importance,
     })
-
 results_df=pd.DataFrame(results)
 print(results_df)
-best_model=results_df.loc[
-results_df["Accuracy"].idxmax()
-]
+best_model=results_df.loc[results_df["Accuracy"].idxmax()]
 print(best_model)
 visualize_Accuracy(results_df)
 visualize_Training_Time(results_df)
 visualize_Feature_Importance(results_df)
-confusion_matrix_best_model(best_model,X_test,y_test)
-    
-
-joblib.dump(best_model,"models/best_model.pkl")
+classification_confusion_matrix_best_model(best_model,X_test,y_test)
+joblib.dump(best_classifier,"models/best_model.pkl")
