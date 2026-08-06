@@ -39,3 +39,14 @@ Large Dataset Algorithm
 CatBoost
 
 Best for Categorical Data
+
+| Algorithm         | Use When                   | Avoid When                                                               |
+| ----------------- | -------------------------- | ------------------------------------------------------------------------ |
+| Decision Tree     | Explainability             | Overfitting risk                                                         |
+| Random Forest     | Reliable baseline          | Need maximum interpretability                                            |
+| Extra Trees       | Fast ensemble              | Need deterministic splits                                                |
+| AdaBoost          | Clean datasets             | Noisy labels                                                             |
+| Gradient Boosting | Moderate datasets          | Training speed is critical                                               |
+| XGBoost           | General-purpose tabular ML | Very large datasets with strict memory limits                            |
+| LightGBM          | Massive datasets           | Minimal tuning desired                                                   |
+| CatBoost          | Many categorical features  | Dataset is entirely numeric and another model already meets requirements |
