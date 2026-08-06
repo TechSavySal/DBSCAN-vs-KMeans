@@ -1,0 +1,13 @@
+__pycache__/
+.ipynb_checkpoints/
+.vscode/
+.idea/
+venv/
+.venv/
+env/
+ENV/
+catboost_info/
+.DS_Store
+Thumbs.db
+*.log
+.env
