@@ -28,7 +28,6 @@ def visualize_Feature_Importance(results_df):
         index=results_df["Model"],
         columns=BC_data.feature_names
     )
-    print(type(heatmap_data))
     heatmap_data=heatmap_data.loc[heatmap_data.mean(axis=1).sort_values(ascending=False).index]
     top_features=heatmap_data.mean(axis=0).nlargest(15).index
     heatmap_data=heatmap_data.loc[:,top_features]
@@ -103,6 +102,12 @@ def visualize_Accuracy(results_df):
     plt.tight_layout()
     plt.show()
 
+def confusion_matrix_best_model(best_model,X_test,y_test):
+    model=best_model["Classifier"]
+    prediction=model.predict(X_test)
+    print("Confusion Matrix for the best model:\n",confusion_matrix(y_test,prediction))
+
+
 def evaluate_model(model):
     start=time.time()
     model.fit(X_train,y_train)
@@ -117,7 +122,7 @@ def evaluate_model(model):
     f1=cr["weighted avg"]["f1-score"]
     importance=model.feature_importances_
     importance=importance/importance.sum()
-    return accuracy,precision,recall,f1,training_time,importance
+    return accuracy,precision,recall,f1,training_time,importance,cm
 
 names=[
         ("Decision Tree", DecisionTreeClassifier),
@@ -132,15 +137,16 @@ names=[
 results=[]
 for name,classifier in names:
     model= classifier()
-    accuracy,precision,recall,f1,training_time,importance=evaluate_model(model)
+    accuracy,precision,recall,f1,training_time,importance,cm=evaluate_model(model)
     results.append({
         "Model":name,
+        "Classifier": model,
         "Accuracy":accuracy,
         "Precision":precision,
         "Recall": recall,
         "F1 score": f1,
         "Training Time": training_time,
-        "Features Importance": importance
+        "Features Importance": importance,
     })
 
 results_df=pd.DataFrame(results)
@@ -152,6 +158,7 @@ print(best_model)
 visualize_Accuracy(results_df)
 visualize_Training_Time(results_df)
 visualize_Feature_Importance(results_df)
+confusion_matrix_best_model(best_model,X_test,y_test)
     
 
-joblib.dump(best_model,"Tree-Based-Models-Comparison/models/best_model.pkl")
+joblib.dump(best_model,"models/best_model.pkl")

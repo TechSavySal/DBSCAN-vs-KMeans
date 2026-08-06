@@ -1,0 +1,41 @@
+Decision Tree
+
+Fast
+
+High variance
+
+--------------------
+
+Random Forest
+
+Stable
+
+Good baseline
+
+--------------------
+
+Extra Trees
+
+Highest Accuracy
+
+Chosen Model
+
+--------------------
+
+XGBoost
+
+Excellent Accuracy
+
+Fast
+
+--------------------
+
+LightGBM
+
+Large Dataset Algorithm
+
+--------------------
+
+CatBoost
+
+Best for Categorical Data
