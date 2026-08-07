@@ -1,0 +1,35 @@
+Linear Regression
+
+Fast
+
+Simple
+
+Interpretable
+
+--------------------
+
+Ridge
+
+Reduces overfitting
+
+Keeps all features
+
+--------------------
+
+Lasso
+
+Automatic Feature Selection
+
+--------------------
+
+ElasticNet
+
+Hybrid Model
+
+--------------------
+
+Logistic Regression
+
+Probability Prediction
+
+Classification
