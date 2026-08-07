@@ -1,0 +1,8 @@
+## Technologies Used
+
+- Python
+- Scikit-Learn
+- NumPy
+- Pandas
+- Matplotlib
+- Joblib

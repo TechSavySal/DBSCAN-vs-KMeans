@@ -134,8 +134,6 @@ python src/predict.py
 - Matplotlib
 - Joblib
 
----
-
 ## Conclusion
 
 ### Best Regression Model
