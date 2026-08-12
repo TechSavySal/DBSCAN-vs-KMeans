@@ -1,0 +1,8 @@
+DBSCAN Model Selection
+
+Selected parameters: eps=0.7, min_samples=5
+
+The eps value was selected using a combination of the K-distance graph, silhouette score, and noise percentage. 
+Although eps=0.5 produced the highest silhouette score (0.656), it classified 34 of 150 observations (22.7%) as noise. 
+eps=0.7 produced a silhouette score of 0.602 while reducing noise to only 6 observations (4%).
+Therefore, eps=0.7 provides a better balance between cluster separation and the number of observations classified as noise.
